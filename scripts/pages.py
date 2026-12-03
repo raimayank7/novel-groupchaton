@@ -10,6 +10,7 @@ so the page is real content even before reader.js draws the reader over it.
 Run by the publish workflow after build_data.py (the files are NOT committed: see .gitignore).
 Local: python -X utf8 scripts/pages.py
 """
+import time
 import html, json, os, re, shutil
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -46,6 +47,8 @@ SHELL = rd('index.html')
 
 def page(path, title, desc, main, ld, og_image=None):
     url = SELF + path
+    if len(title) > 65 and ' | ' in title:   # Google cuts titles near 60-65 characters: keep the chapter's own title
+        title = title.split(' | ')[0]
     s = SHELL
     s = re.sub(r'<title>.*?</title>', '<title>%s</title>' % E(title), s, count=1, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc), s, count=1)
@@ -123,5 +126,25 @@ def main():
     print('page files: %d novels, %d chapters' % (pages, chap_n))
 
 
+def legal_pages():
+    """About, Privacy policy, Disclaimer and Contact as real text in the page file (audit 3 Dec 2026: the files held only
+    "needs JavaScript", so crawlers and ad reviewers saw empty legal pages). The text is the app's own (LEGAL in reader.js)."""
+    js = rd('reader.js')
+    year = time.strftime('%Y')
+    n = 0
+    for m in re.finditer(r"\n    '?([\w-]+)'?: \{ title: '([^']*)', desc: '([^']*)',[^`]*?html: `(.*?)`", js, re.S):
+        slug, title, desc, body = m.groups()
+        body = re.sub(r'\$\{[^}]*\}', '', body)          # template parts filled in by the app
+        main_html = ('<div class="wrap legal"><h1>%s</h1>%s<footer class="foot"><p>&copy; %s GroupChatOn. All rights reserved. '
+                     '&middot; Designed &amp; Developed by: <a href="https://www.niveshsahayak.in/" rel="noopener" target="_blank">Nivesh Sahayak</a></p>'
+                     '</footer></div>' % (E(title), body, year))
+        kind = {'about': 'AboutPage', 'contact': 'ContactPage'}.get(slug, 'WebPage')
+        page('/%s/' % slug, '%s | GroupChatOn' % title, desc, main_html,
+             {'@context': 'https://schema.org', '@type': kind, 'name': title, 'url': SELF + '/%s/' % slug, 'description': desc})
+        n += 1
+    print('legal page files:', n)
+
+
 if __name__ == '__main__':
     main()
+    legal_pages()

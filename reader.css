@@ -319,3 +319,11 @@ html[data-align='justify'] .rd-text p{text-align:justify;hyphens:auto}
   .rd-bar{gap:0;padding-left:4px;padding-right:4px}
   .rd-bar .icon-btn{min-width:44px;padding:0 6px}
 }
+
+/* Audit 3 Dec 2026 */
+/* an Auto ad Google could not fill leaves an invisible frame over the text: hide it; ad frames never scroll the page sideways */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html{overflow-x:clip}
+/* small labels at least 12 px */
+.toc .new,.pk-slot .promo-card .pk-lbl{font-size:12px}
+.pk-slot::before,.pk-slot.pk-wait::before{font-size:12px}

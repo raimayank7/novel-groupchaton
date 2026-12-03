@@ -488,9 +488,11 @@
   history.scrollRestoration = 'manual';
 
   function setMeta(title, desc, canon) {
-    doc.title = title ? title + ' · GroupChatOn' : 'GroupChatOn: read Korean web novels in the app';
+    doc.title = title ? (title.length > 50 ? title : title + ' · GroupChatOn') : 'GroupChatOn: read Korean web novels in the app';
     var d = $('meta[name="description"]'); if (d && desc) d.setAttribute('content', desc);
-    var c = $('#canon'); if (c) c.href = canon || 'https://novel.groupchaton.com/';
+    var c = $('#canon');
+    if (route.name === 'notfound') { if (c) c.remove(); }
+    else { if (!c) { c = el('link', { rel: 'canonical', id: 'canon' }); doc.head.appendChild(c); } c.href = canon || 'https://novel.groupchaton.com/'; }
     var r = $('meta[name="robots"]');
     var index = route.name === 'home' || route.name === 'read' || route.name === 'novel' || route.name === 'page';   // home, novel and chapter pages are this site's own pages (in sitemap.xml)
     if (index && r) r.remove();
@@ -844,6 +846,7 @@
         if (credits) w.insertBefore(credits, bar);
         w.insertBefore(endNav(n, next, prev), bar);
         w.insertBefore(chapTools(n, ch, r.key, text), bar);
+        w.insertBefore(footer(), bar);   // © line and credit on chapter pages too (audit 3 Dec 2026)
         ttsReady(n, ch, r.key, text, next);
         if (n) {
           var p0 = posOf(r.key);
