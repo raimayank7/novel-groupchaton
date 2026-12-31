@@ -20,8 +20,9 @@ function saveSponsors(res) {
       return c.put('/data/cards.json', r.clone()).then(function () { return r.json(); }).then(function (P) {
         var imgs = [];
         ((P && P.promos) || []).forEach(function (x) { (x.imgs || []).forEach(function (u) { imgs.push(u); }); if (x.img_icon) imgs.push(x.img_icon); });
+        var full = imgs.map(function (u) { return new URL(u, self.location.origin).href; });   // cache keys are full addresses
         return c.keys().then(function (ks) {
-          ks.forEach(function (k) { if (/^https?:/.test(k.url) && !/\/data\/cards\.json$/.test(k.url) && imgs.indexOf(k.url) < 0) c.delete(k); });
+          ks.forEach(function (k) { if (/^https?:/.test(k.url) && !/\/data\/cards\.json$/.test(k.url) && full.indexOf(k.url) < 0) c.delete(k); });
           return Promise.all(imgs.map(function (u) {
             return c.match(u).then(function (hit) { return hit || fetch(/^https?:/.test(u) ? new Request(u, { mode: 'no-cors' }) : u).then(function (ir) { return c.put(u, ir); }); }).catch(function () {});
           }));

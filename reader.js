@@ -242,7 +242,7 @@
   function newCount(n) { var f = follows()[n.id]; return f ? Math.max(0, n.chapters.length - (f.seen || 0)) : 0; }
   function posOf(key) { return (store.get('gco-app-pos', {}))[key] || 0; }
   function setPos(key, p) {
-    var m = store.get('gco-app-pos', {}); m[key] = Math.round(p * 1000) / 1000;
+    var m = store.get('gco-app-pos', {}); delete m[key]; m[key] = Math.round(p * 1000) / 1000;
     var ks = Object.keys(m); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(function (k) { delete m[k]; });
     store.set('gco-app-pos', m);
   }
@@ -270,7 +270,7 @@
         if (stop || i >= list.length) return Promise.resolve();
         var c = list[i++];
         return cache.match(chapterUrl(c[0])).then(function (hit) {
-          return hit || fetch(chapterUrl(c[0])).then(function (r) { if (r.ok) return cache.put(chapterUrl(c[0]), r); });
+          return hit || fetch(chapterUrl(c[0])).then(function (r) { if (!r.ok) throw new Error(r.status); return cache.put(chapterUrl(c[0]), r); });
         }).then(function () { ok++; if (onStep) onStep(ok, list.length); }, function () { if (!navigator.onLine) stop = true; }).then(nextOne);
       }
       return Promise.all([nextOne(), nextOne(), nextOne()]);
@@ -815,7 +815,9 @@
       }
       route.toc = openToc;
 
+      var rid = renderId;
       getChapter(r.key).then(function (ch) {
+        if (rid !== renderId) return;   // the reader has moved on to another page
         if (!c) { c = [r.key, ch.t, ch.d, ch.w]; title.textContent = ch.t; }
         meta.innerHTML = '';
         if (n) meta.appendChild(el('span', { text: novelName(n) }));
@@ -854,6 +856,7 @@
           if (p0 > 0.03 && p0 < 0.97) {
             route.after = null;
             requestAnimationFrame(function () {
+              if (rid !== renderId) return;
               window.scrollTo(0, p0 * (doc.documentElement.scrollHeight - innerHeight));
               toast('Back where you stopped.', { label: 'Start of chapter', run: function () { window.scrollTo(0, 0); } }, 5000);
             });

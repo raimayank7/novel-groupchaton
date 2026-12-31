@@ -26,7 +26,7 @@
     if (p !== '/' && p !== '/index.html') {
       if (/^\/(read|novel)\//.test(p)) {
         c.href = 'https://novel.groupchaton.com' + p.replace(/\/$/, '') + '/';
-      } else {
+      } else if (!/^\/(about|contact|disclaimer|privacy-policy)\/?(index\.html)?$/.test(p)) {   // the app's own pages stay indexed
         var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
       }
     }
