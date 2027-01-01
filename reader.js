@@ -7,7 +7,7 @@
    Designed & Developed by Nivesh Sahayak (https://www.niveshsahayak.in/). All rights reserved: see LICENSE. */
 (function () {
   'use strict';
-  var VERSION = '2026-12-31.516bb5e';
+  var VERSION = '2027-01-01.443eabe';
   var WWW = 'https://www.groupchaton.com', INF = 'https://infinity.groupchaton.com';
   var SELF = 'https://novel.groupchaton.com';
   var AD_CLIENT = 'ca-pub-5935207738848708', ADS = { top: '2358914532', inArticle: '2020003182', end: '2358914532', home: '3496736383' };
@@ -458,7 +458,7 @@
     if (/^\/library\/?$/.test(path)) return { name: 'library' };
     if (/^\/search\/?$/.test(path)) return { name: 'search', q: new URLSearchParams(search).get('q') || '' };
     if (/^\/settings\/?$/.test(path)) return { name: 'settings' };
-    if ((m = path.match(/^\/(about|privacy-policy|disclaimer|contact)\/?$/))) return { name: 'page', slug: m[1] };
+    if ((m = path.match(/^\/(about|privacy-policy|terms-of-use|disclaimer|contact)\/?$/))) return { name: 'page', slug: m[1] };
     if (/^\/old-records\/?$/.test(path)) return { name: 'old' };
     if ((m = path.match(/^\/t\/([\w-]+)/))) return { name: 'moved', id: m[1] };
     // a blog address pasted or shared into the app: /2025/02/chd1.html
@@ -569,6 +569,7 @@
     return el('footer', { 'class': 'foot' }, [
       el('div', { 'class': 'links', style: 'justify-content:center' }, [
         el('a', { href: '/about/', text: 'About' }), el('a', { href: '/privacy-policy/', text: 'Privacy policy' }),
+        el('a', { href: '/terms-of-use/', text: 'Terms of use' }),
         el('a', { href: '/disclaimer/', text: 'Disclaimer' }), el('a', { href: '/contact/', text: 'Contact' })]),
       el('p', { 'class': 'soc', html: '<b>Follow us</b> <a class=\'si fb\' href=\'https://www.facebook.com/groupchaton\' rel=\'noopener\' target=\'_blank\' aria-label=\'Facebook\' title=\'Facebook\'><svg aria-hidden=\'true\' viewBox=\'0 0 24 24\'><path d=\'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\'/></svg></a> <a class=\'si x\' href=\'https://www.x.com/groupchaton\' rel=\'noopener\' target=\'_blank\' aria-label=\'X (Twitter)\' title=\'X (Twitter)\'><svg aria-hidden=\'true\' viewBox=\'0 0 24 24\'><path d=\'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\'/></svg></a> <a class=\'si yt\' href=\'https://www.youtube.com/@BingeNovels\' rel=\'noopener\' target=\'_blank\' aria-label=\'YouTube channel BingeNovels\' title=\'YouTube channel BingeNovels\'><svg aria-hidden=\'true\' viewBox=\'0 0 24 24\'><path d=\'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z\'/></svg></a>' }),
       el('p', { html: '© ' + new Date().getFullYear() + ' GroupChatOn. All rights reserved. · Designed &amp; Developed by: <a href="https://www.niveshsahayak.in/" rel="noopener" target="_blank">Nivesh Sahayak</a>' })]);
@@ -1069,7 +1070,7 @@
           el('dt', { text: 'Website' }), el('dd', {}, [el('a', { href: WWW + '/', text: 'www.groupchaton.com' })])]),
         el('p', { text: 'The app shows every GroupChatOn novel and chapter and checks for new chapters by itself. Your library, reading position and settings stay in this browser only.' }),
         el('p', {}, ['Record tools (invoices, khata, money manager…) are on ', el('a', { href: INF + '/', text: 'Infinity' }), '.']),
-        el('div', { 'class': 'links' }, [el('a', { href: '/privacy-policy/', text: 'Privacy policy' }), el('a', { href: '/disclaimer/', text: 'Disclaimer' }),
+        el('div', { 'class': 'links' }, [el('a', { href: '/privacy-policy/', text: 'Privacy policy' }), el('a', { href: '/terms-of-use/', text: 'Terms of use' }), el('a', { href: '/disclaimer/', text: 'Disclaimer' }),
           el('a', { href: '/contact/', text: 'Contact us' }), el('a', { href: '/about/', text: 'About GroupChatOn' })]),
         el('p', { 'class': 'copy', html: '© ' + new Date().getFullYear() + ' GroupChatOn. All rights reserved.<br>Designed &amp; Developed by: <a href="https://www.niveshsahayak.in/" rel="noopener" target="_blank">Nivesh Sahayak</a>' })]));
       if (!DATA) loadData().then(function () { if (route.name === 'settings') render(); }).catch(function () {});
@@ -1274,7 +1275,7 @@
 <p>Be kind, mark spoilers (start with “Spoiler:”), no spam or referral links, no personal details, stay on topic, and no links to pirated copies. We may remove comments that break these rules. Found a typo? Use “Report a mistake” at the end of a chapter: it reaches us faster than a comment.</p>
 <p><a class="btn btn-primary" href="/contact/">Contact us</a></p>` },
     'privacy-policy': { title: 'Privacy policy', desc: 'What the GroupChatOn app stores, which services it uses, and the choices you have.',
-      html: `<p class="muted">Last updated: 15 November 2026</p>
+      html: `<p class="muted">Last updated: 1 January 2027</p>
 <p class="lead">This policy explains what information the GroupChatOn app (novel.groupchaton.com) collects when you use it, how it is used and the choices you have.</p>
 <h2>Information you give us</h2>
 <p>When you use the contact form or “Report a mistake”, you send us your name (optional), your e-mail address (needed only if you want a reply) and your message. The message reaches us by e-mail through the FormSubmit service. We use it only to reply and to fix or plan chapters, and we never sell or share it.</p>
@@ -1287,6 +1288,8 @@
 <li><b>FormSubmit</b> delivers the messages you send us by e-mail, and may keep a copy for a short time.</li>
 <li><b>GitHub Pages</b> hosts this app and keeps standard server logs such as IP addresses. Chapter pictures are served by Google’s image hosting.</li>
 </ul>
+<h2>Listen (reading aloud)</h2>
+<p>The Listen button uses the voices of your own device or browser. Some browsers also offer online voices; if you pick one, the chapter text is sent to that browser’s maker to be spoken.</p>
 <h2>Cookies</h2>
 <p>The app itself does not set tracking cookies. Cookies are set by Google (ads) and Disqus (comments) when those parts load. You can block or delete cookies in your browser settings; the app will still work, but ads may become less relevant.</p>
 <h2>Children</h2>
@@ -1308,6 +1311,21 @@
 <p>We link to other websites and show ads from Google and cards for partners. We are not responsible for their content, products or privacy practices.</p>
 <h2>No affiliation</h2>
 <p>GroupChatOn is independent. It is not affiliated with the authors, publishers or platforms of the original works, or with Google.</p>` },
+    'terms-of-use': { title: 'Terms of use', desc: 'The terms for reading on the GroupChatOn app: free to read, personal use only, no copying, comment rules and limits of liability.',
+      html: `<p class="muted">Last updated: 1 January 2027</p>
+<p class="lead">These terms apply when you use the GroupChatOn reading app at novel.groupchaton.com. By using it, you agree to them.</p>
+<h2>Free to read</h2>
+<p>The app is free and needs no account. It may show advertisements and cards from partners.</p>
+<h2>The novels</h2>
+<p>The novels are unofficial, proofread fan translations and belong to their original authors and publishers. Read them for your own enjoyment only. Do not copy, repost, sell or collect the chapters by machine.</p>
+<h2>Comments and messages</h2>
+<p>Comments are public and follow the <a href="/about/">comment rules</a>. We may remove comments that break them. Do not send us anything illegal or anything you have no right to share.</p>
+<h2>As it is</h2>
+<p>The app is provided “as is”. We do not promise that it will always work or that a chapter will stay available. To the extent the law allows, we are not liable for any loss from using it. Please also read the <a href="/disclaimer/">disclaimer</a>.</p>
+<h2>Rights holders</h2>
+<p>If you own the rights to a work in the app, tell us through the <a href="/contact/">contact page</a> and we will act promptly.</p>
+<h2>Changes and law</h2>
+<p>We may change these terms; the date at the top shows the latest version. These terms follow the laws of India.</p>` },
     contact: { title: 'Contact us', desc: 'Send a message to GroupChatOn: questions, feedback, novel requests or a request from a rights holder.', form: true,
       html: `<p class="lead">Questions, feedback, a novel you would like to read, or a request from a rights holder: write to us here and we will get back to you.</p>
 <p>Found a typo in a chapter? Please use <b>Report a mistake</b> at the end of that chapter: it comes with the chapter’s name already filled in.</p>` }

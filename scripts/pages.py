@@ -135,6 +135,8 @@ def legal_pages():
     for m in re.finditer(r"\n    '?([\w-]+)'?: \{ title: '([^']*)', desc: '([^']*)',[^`]*?html: `(.*?)`", js, re.S):
         slug, title, desc, body = m.groups()
         body = re.sub(r'\$\{[^}]*\}', '', body)          # template parts filled in by the app
+        nav = ' · '.join('<a href="/%s/">%s</a>' % (s, t) for s, t in (('about', 'About'), ('privacy-policy', 'Privacy policy'), ('terms-of-use', 'Terms of use'), ('disclaimer', 'Disclaimer'), ('contact', 'Contact')))
+        body += '<p class="links">' + nav + '</p>'
         main_html = ('<div class="wrap legal"><h1>%s</h1>%s<footer class="foot"><p>&copy; %s GroupChatOn. All rights reserved. '
                      '&middot; Designed &amp; Developed by: <a href="https://www.niveshsahayak.in/" rel="noopener" target="_blank">Nivesh Sahayak</a></p>'
                      '</footer></div>' % (E(title), body, year))

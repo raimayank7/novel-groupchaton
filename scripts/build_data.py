@@ -354,7 +354,7 @@ APP = 'https://novel.groupchaton.com'
 def save_sitemap(novels):
     """Write sitemap.xml: home + one /novel/<id>/ page per series + every chapter /read/<key>/."""
     urls = [f'  <url><loc>{APP}/</loc><changefreq>daily</changefreq></url>']
-    for slug in ('about', 'privacy-policy', 'disclaimer', 'contact'):
+    for slug in ('about', 'privacy-policy', 'terms-of-use', 'disclaimer', 'contact'):
         urls.append(f'  <url><loc>{APP}/{slug}/</loc><changefreq>yearly</changefreq></url>')
     for n in novels:
         urls.append(f'  <url><loc>{APP}/novel/{n["id"]}/</loc><changefreq>weekly</changefreq></url>')

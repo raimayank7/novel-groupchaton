@@ -9,7 +9,7 @@
    It replaces the old "Infinity App" service worker of this address: its caches are removed when this one starts.
    (Records saved by the old Infinity App are in IndexedDB/localStorage, never in these caches, so they are not touched.)
    Designed & Developed by Nivesh Sahayak. See LICENSE. */
-var VERSION = '2026-12-31.516bb5e';
+var VERSION = '2027-01-01.443eabe';
 var SHELL = 'gcr-shell-' + VERSION, CHAPTERS = 'gcr-chapters', DATA = 'gcr-data', EXT = 'gcr-ext', IMG = 'gcr-img', SPON = 'gcr-sponsor';
 
 // the sponsor list and all its pictures; pictures of sponsors that were removed are dropped
@@ -33,8 +33,8 @@ function saveSponsors(res) {
 }
 var FILES = [
  "/",
- "/reader.js?v=2026-12-31.516bb5e",
- "/reader.css?v=2026-12-31.516bb5e",
+ "/reader.js?v=2027-01-01.443eabe",
+ "/reader.css?v=2027-01-01.443eabe",
  "/app.webmanifest",
  "/brand/logo-light.png",
  "/brand/logo-dark.png",

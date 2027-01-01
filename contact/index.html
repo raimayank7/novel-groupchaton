@@ -26,7 +26,7 @@
     if (p !== '/' && p !== '/index.html') {
       if (/^\/(read|novel)\//.test(p)) {
         c.href = 'https://novel.groupchaton.com' + p.replace(/\/$/, '') + '/';
-      } else if (!/^\/(about|contact|disclaimer|privacy-policy)\/?(index\.html)?$/.test(p)) {   // the app's own pages stay indexed
+      } else if (!/^\/(about|contact|disclaimer|privacy-policy|terms-of-use)\/?(index\.html)?$/.test(p)) {   // the app's own pages stay indexed
         var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
       }
     }
@@ -78,7 +78,7 @@
   #main{outline:0}
   #main.is-in{animation:fadein .25s ease-out}@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 </style>
-<link rel="stylesheet" href="/reader.css?v=2026-12-31.516bb5e">
+<link rel="stylesheet" href="/reader.css?v=2027-01-01.443eabe">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,6 +101,6 @@
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><div class="wrap"><p>The GroupChatOn app needs JavaScript. Please turn JavaScript on to read the novels here.</p></div></noscript>
-<script src="/reader.js?v=2026-12-31.516bb5e" defer></script>
+<script src="/reader.js?v=2027-01-01.443eabe" defer></script>
 </body>
 </html>
